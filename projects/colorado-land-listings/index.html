@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorado Land Listings Dashboard | Xavier Veloso</title>
+<meta name="description" content="Case study: a Power BI dashboard on 1,200 sample ranch and land listings in Colorado.">
+<link rel="canonical" href="https://xavierveloso.com/projects/colorado-land-listings/">
+<meta property="og:title" content="Colorado Land Listings Dashboard">
+<meta property="og:description" content="Case study: a Power BI dashboard on 1,200 sample ranch and land listings in Colorado.">
+<meta property="og:image" content="https://xavierveloso.com/projects/colorado-land-listings/overview.jpg">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Same tokens and components as the home page, plus the case-study pieces below. */
+:root{
+  --bg:#ffffff; --fg:#14213d; --muted:#5a6478; --line:#e3e7ee; --soft:#f5f7fa;
+  --accent:#1d4e89; --accent-ink:#ffffff;
+  --display:'Newsreader',Georgia,serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:960px;margin:0 auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid var(--line)}
+nav .right{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+nav .mark{font-weight:600;letter-spacing:.01em}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--fg)}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font:600 clamp(2.2rem,5vw,3.4rem)/1.12 var(--display);margin:0;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:1.08rem;color:var(--muted);max-width:60ch;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:4px;font-weight:500;text-decoration:none;font-size:15px;border:1px solid var(--accent);line-height:1.3}
+.btn.small{padding:8px 16px;font-size:14px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent);background:transparent}
+.btn:hover{opacity:.9}
+section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px;padding-block:80px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+h2{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.shot{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;max-width:100%;transition:transform .3s ease}
+.shot:hover img{transform:scale(1.015)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tag{font:400 12px var(--mono);background:var(--soft);border:1px solid var(--line);padding:3px 9px;border-radius:3px}
+.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}
+footer{padding-block:28px 40px;color:var(--muted);font-size:13px}
+nav .mark{color:var(--fg)}
+.intro{padding-block:72px 40px;display:grid;gap:22px;justify-items:start}
+.intro h1{max-width:18ch}
+.sub{font:500 clamp(1.25rem,2.4vw,1.6rem)/1.3 var(--display);margin:0;text-wrap:balance}
+.shot img{height:auto;aspect-ratio:auto}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.lead-shot{padding-bottom:72px;border-bottom:1px solid var(--line)}
+section p{margin:0 0 16px;max-width:64ch}
+section h3{font:600 1.45rem/1.25 var(--display);margin:0 0 10px;text-wrap:balance}
+section figure{margin-top:28px}
+.finding+.finding{margin-top:52px;padding-top:52px;border-top:1px solid var(--line)}
+.bars{display:grid;gap:10px;margin-top:22px;max-width:560px}
+.bars div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;font-size:14px}
+.bars i{display:flex;align-items:center;gap:10px;font:500 14px var(--mono)}
+.bars i::before{content:"";height:20px;width:calc(var(--v)*(100% - 64px));background:#b9c2d0;border-radius:0 2px 2px 0}
+.bars .hot i::before{background:var(--accent)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th{font-weight:600;text-align:right;padding:8px 0 8px 18px;border-bottom:1px solid var(--fg);vertical-align:bottom}
+td{text-align:right;padding:10px 0 10px 18px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr.pick td{font-weight:600;color:var(--accent)}
+ol.recs{margin:0;padding-left:1.2em;display:grid;gap:14px;max-width:64ch}
+ol.recs li::marker{color:var(--muted)}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:10px;max-width:64ch}
+ul.plain li::marker{color:var(--muted)}
+.files{list-style:none;margin:0;padding:0}
+.files li{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding-block:13px;border-bottom:1px solid var(--line)}
+.files li:first-child{padding-top:0}
+.files span{color:var(--muted);font-size:14px}
+@media (max-width:720px){
+  section{grid-template-columns:minmax(0,1fr);padding-block:52px}
+  .intro{padding-block:44px 32px}
+  .lead-shot{padding-bottom:48px}
+  nav ul{display:none}
+  table{font-size:14px}
+  th,td{padding-left:10px}
+  .bars div{grid-template-columns:104px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="mark" href="/">Xavier Lancelot Veloso</a>
+    <div class="right">
+      <ul>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#certifications">Certifications</a></li>
+      </ul>
+      <a class="btn primary small" href="/#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+  <header class="intro">
+    <h1>Colorado Land Listings Dashboard</h1>
+    <p class="sub">What drives the price of Colorado land?</p>
+    <p class="lede">I built a three-page Power BI dashboard on 1,200 ranch and land listings to show where land costs most, what goes with a higher price, and how sales turn out.</p>
+    <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Data modeling</span><span class="tag">Sample data</span></div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/XLAVel/colorado-land-listings-dashboard">View on GitHub</a>
+      <a class="btn ghost" href="/#projects">More projects</a>
+    </div>
+  </header>
+<figure class="lead-shot"><a class="shot" href="overview.jpg"><img src="overview.jpg" width="1440" height="790" alt="Power BI overview page: 1,200 listings, a median of $4,548 an acre, price per acre by county led by Pitkin, listings by status and new listings per month"></a><figcaption>The overview page. Select any screenshot to see it full size.</figcaption></figure>
+  <section>
+    <h2>The brief</h2>
+    <div><p>A land brokerage needs to price new listings and spot what buyers pay more for. The dashboard answers three questions: where land is most expensive, which features go with a higher price, and how long sales take.</p><p style="color:var(--muted);margin-bottom:0">Every listing is randomly generated to look like a ranch and land database. The findings show the method, not the real Colorado market.</p></div>
+  </section>
+
+  <section>
+    <h2>Findings</h2>
+    <div><article class="finding"><h3>Location sets the price</h3><p>Half of all listings ask more than $4,548 an acre. The county median runs from $16,904 in Pitkin down to $1,070 in Kit Carson.</p></article><article class="finding"><h3>A residence matters most</h3><p>Land with a residence has a median of $7,556 an acre, against $2,873 without one. No other feature comes close.</p><div class="bars" role="img" aria-label="Median price per acre: $7,556 with a residence, $2,873 without"><div class=hot><span>With residence</span><i style="--v:1.000">$7,556</i></div><div><span>Without</span><i style="--v:0.380">$2,873</i></div></div></article><article class="finding"><h3>Hunting and fishing look valuable, until you compare like with like</h3><p>Listings with hunting or fishing cost 12% to 13% more per acre. But compared with other land in the same county, the gap falls to 2% or less. Water rights and streams keep a gap of about 14%.</p><figure><a class="shot" href="price-drivers.jpg"><img src="price-drivers.jpg" width="1440" height="790" alt="Power BI price drivers page: price per acre with and without each feature, a table of gaps within county, price by size and a scatter chart of size against price"></a><figcaption>The price drivers page.</figcaption></figure></article><article class="finding"><h3>Waiting longer does not change the discount</h3><p>Sold listings closed at 93.7% of the asking price on average. The figure stays between 93% and 94%, whether they sold within 90 days or took more than a year.</p><figure><a class="shot" href="sales.jpg"><img src="sales.jpg" width="1187" height="652" alt="Power BI sales page: 324 sold, $477M sales volume, 149 median days to sell, 93.7% of list price, with charts by time to sell, year and size, and a table by county"></a><figcaption>The sales page.</figcaption></figure></article></div>
+  </section>
+
+  <section>
+    <h2>Method</h2>
+    <div><ul class="plain"><li><strong>Data model.</strong> A listings table, a calendar linked to both the listing and sale dates, and a features table with one row per listing and feature.</li><li><strong>Preparation.</strong> Used Power Query to set data types, group size and time to sell into bands, and work out price per acre from unrounded values.</li><li><strong>Measures.</strong> Used medians in DAX so a few very expensive listings do not pull prices up, and compared each listing with its county median.</li><li><strong>Checks.</strong> Compared the dashboard figures with a separate calculation in Python.</li><li><strong>Limits.</strong> Many counties have fewer than 10 sales, so county sales figures are rough.</li></ul></div>
+  </section>
+  </main>
+  <footer>&copy; 2026 Xavier Lancelot Veloso</footer>
+</div>
+</body>
+</html>
