@@ -59,6 +59,7 @@ h2{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color
 .proj>:not(.shot){grid-column:2}
 .proj+.proj{margin-top:36px;padding-top:36px;border-top:1px solid var(--line)}
 .proj h3{font:600 1.25rem var(--display);margin:0;align-self:end}
+.proj h3 .sub{display:block;font:500 1.02rem/1.35 var(--display);margin-top:6px}
 .proj p{margin:0;color:var(--muted);max-width:62ch}
 .status{display:inline-block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:2px 8px;margin-right:10px;vertical-align:middle}
 .shot{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft)}
@@ -168,7 +169,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13px}
     <div>
       <article class="proj">
         <a class="shot" href="projects/brightwell-email/"><img src="projects/brightwell-email/overview.jpg" alt="Power BI email dashboard with KPIs and a chart of unsubscribe rate by campaigns sent per week" width="1456" height="814"></a>
-        <h3>How Many Emails a Week Is Too Many? (Sample Data)</h3>
+        <h3>Email Marketing Campaign Performance (Sample Data)<span class="sub">How many emails a week is too many?</span></h3>
         <p>SQL, Excel and Power BI analysis of 238 email campaigns for a coffee company. Weeks with four or more campaigns had a 129% higher unsubscribe rate; capping at three a week would have avoided about 4,500 unsubscribes.</p>
         <div class="tags"><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">Sample data</span></div>
         <a href="projects/brightwell-email/">Read the case study</a>
