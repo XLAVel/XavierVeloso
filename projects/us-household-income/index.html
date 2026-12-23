@@ -132,7 +132,7 @@ ul.plain li::marker{color:var(--muted)}
 
   <section>
     <h2>Method</h2>
-    <div><ul class="plain"><li><strong>Cleaning.</strong> Removed duplicate records with <code>ROW_NUMBER()</code>, corrected misspelled state names such as &ldquo;georia&rdquo;, merged inconsistent area types, and filled a missing place name.</li><li><strong>Analysis.</strong> Joined the two tables on area ID, left out 315 areas with no income recorded, and compared states, area types and cities.</li><li><strong>Limits.</strong> State figures average the local areas equally, without weighting by population, so they differ from official statistics.</li></ul></div>
+    <div><ul class="plain"><li><strong>Cleaning.</strong> Removed duplicate records with <code>ROW_NUMBER()</code>, corrected misspelled state names such as &ldquo;georia&rdquo;, merged inconsistent area types, and filled a missing place name.</li><li><strong>Import check.</strong> Used <code>BIGINT</code> for land and water areas. With <code>INT</code>, 240 rows are too large to load and drop out, which hides Alaska as the state with the most land.</li><li><strong>Analysis.</strong> Joined the two tables on area ID, left out 315 areas with no income recorded, and compared states, area types and cities.</li><li><strong>Automation.</strong> A stored procedure and a scheduled event rebuild the cleaned table every 30 days, and a trigger cleans each new row as it is added.</li><li><strong>Limits.</strong> State figures average the local areas equally, without weighting by population, so they differ from official statistics.</li></ul></div>
   </section>
   </main>
   <footer>&copy; 2026 Xavier Lancelot Veloso</footer>
