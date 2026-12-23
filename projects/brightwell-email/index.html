@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many emails a week is too many? | Xavier Veloso</title>
+<meta name="description" content="Case study: 238 email campaigns analyzed in SQL, Excel and Power BI to find a weekly sending limit for a coffee company.">
+<link rel="canonical" href="https://xavierveloso.com/projects/brightwell-email/">
+<meta property="og:title" content="How many emails a week is too many?">
+<meta property="og:description" content="238 email campaigns analyzed in SQL, Excel and Power BI.">
+<meta property="og:image" content="https://xavierveloso.com/projects/brightwell-email/overview.jpg">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Same tokens and components as the home page, plus the case-study pieces below. */
+:root{
+  --bg:#ffffff; --fg:#14213d; --muted:#5a6478; --line:#e3e7ee; --soft:#f5f7fa;
+  --accent:#1d4e89; --accent-ink:#ffffff;
+  --display:'Newsreader',Georgia,serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:960px;margin:0 auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid var(--line)}
+nav .right{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+nav .mark{font-weight:600;letter-spacing:.01em}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--fg)}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font:600 clamp(2.2rem,5vw,3.4rem)/1.12 var(--display);margin:0;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:1.08rem;color:var(--muted);max-width:60ch;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:4px;font-weight:500;text-decoration:none;font-size:15px;border:1px solid var(--accent);line-height:1.3}
+.btn.small{padding:8px 16px;font-size:14px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent);background:transparent}
+.btn:hover{opacity:.9}
+section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px;padding-block:80px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+h2{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.shot{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;max-width:100%;transition:transform .3s ease}
+.shot:hover img{transform:scale(1.015)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tag{font:400 12px var(--mono);background:var(--soft);border:1px solid var(--line);padding:3px 9px;border-radius:3px}
+.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}
+footer{padding-block:28px 40px;color:var(--muted);font-size:13px}
+nav .mark{color:var(--fg)}
+.intro{padding-block:72px 40px;display:grid;gap:22px;justify-items:start}
+.intro h1{max-width:18ch}
+.shot img{aspect-ratio:1456/814}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.lead-shot{padding-bottom:72px;border-bottom:1px solid var(--line)}
+section p{margin:0 0 16px;max-width:64ch}
+section h3{font:600 1.45rem/1.25 var(--display);margin:0 0 10px;text-wrap:balance}
+section figure{margin-top:28px}
+.finding+.finding{margin-top:52px;padding-top:52px;border-top:1px solid var(--line)}
+.bars{display:grid;gap:10px;margin-top:22px;max-width:560px}
+.bars div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;font-size:14px}
+.bars i{display:flex;align-items:center;gap:10px;font:500 14px var(--mono)}
+.bars i::before{content:"";height:20px;width:calc(var(--v)*(100% - 64px));background:#b9c2d0;border-radius:0 2px 2px 0}
+.bars .hot i::before{background:var(--accent)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th{font-weight:600;text-align:right;padding:8px 0 8px 18px;border-bottom:1px solid var(--fg);vertical-align:bottom}
+td{text-align:right;padding:10px 0 10px 18px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr.pick td{font-weight:600;color:var(--accent)}
+ol.recs{margin:0;padding-left:1.2em;display:grid;gap:14px;max-width:64ch}
+ol.recs li::marker{color:var(--muted)}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:10px;max-width:64ch}
+ul.plain li::marker{color:var(--muted)}
+.files{list-style:none;margin:0;padding:0}
+.files li{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding-block:13px;border-bottom:1px solid var(--line)}
+.files li:first-child{padding-top:0}
+.files span{color:var(--muted);font-size:14px}
+@media (max-width:720px){
+  section{grid-template-columns:minmax(0,1fr);padding-block:52px}
+  .intro{padding-block:44px 32px}
+  .lead-shot{padding-bottom:48px}
+  nav ul{display:none}
+  table{font-size:14px}
+  th,td{padding-left:10px}
+  .bars div{grid-template-columns:104px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="mark" href="/">Xavier Lancelot Veloso</a>
+    <div class="right">
+      <ul>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#certifications">Certifications</a></li>
+      </ul>
+      <a class="btn primary small" href="/#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+  <header class="intro">
+    <h1>How many emails a week is too many?</h1>
+    <p class="lede">A coffee company&rsquo;s email unsubscribes jumped 30% in a year. I analyzed 238 campaigns to find out why, and what a weekly sending limit would cost.</p>
+    <div class="tags"><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Sample data</span></div>
+    <div class="cta">
+      <a class="btn primary" href="files/Brightwell_Email_Dashboard.pbix" download>Download the dashboard</a>
+      <a class="btn ghost" href="https://github.com/XLAVel/brightwell-email-analysis">View on GitHub</a>
+    </div>
+  </header>
+
+  <figure class="lead-shot">
+    <a class="shot" href="overview.jpg"><img src="overview.jpg" width="1456" height="814" alt="Power BI dashboard overview: 11.2 million emails delivered, 33.0% open rate, 0.27% unsubscribe rate, with charts of unsubscribe rate by weekly volume, open rate and list size"></a>
+    <figcaption>The Power BI dashboard, overview page. Select any screenshot to see it full size.</figcaption>
+  </figure>
+
+  <section>
+    <h2>The brief</h2>
+    <div>
+      <p>Brightwell Coffee Roasters sells coffee online, and email is its most profitable channel. Unsubscribes were rising, and the team sent more every holiday season. The Head of Marketing wanted to know which emails work, when to send them, and whether the list was being over-mailed.</p>
+      <p style="color:var(--muted);margin-bottom:0">Brightwell is a practice case with a sample dataset covering 2024 and 2025. It shows the method, not a real company&rsquo;s results.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Findings</h2>
+    <div>
+      <article class="finding">
+        <h3>The unsubscribe rate never rose. The list did.</h3>
+        <p>Unsubscribes climbed 30%, from 12,970 to 16,866 a year. The list grew by a third over the same period, and the rate held at 0.27%. The real problem was hidden in particular weeks.</p>
+      </article>
+      <article class="finding">
+        <h3>Busy weeks drive people away</h3>
+        <p>The Tuesday newsletter goes to the same audience on the same day every week, so it makes a fair test. When five or more campaigns went out that week, it lost 3.9 times as many subscribers as in a quiet week.</p>
+        <div class="bars" role="img" aria-label="Newsletter unsubscribe rate by campaigns sent that week: 0.12% at 1 to 2, 0.23% at 3, 0.35% at 4, 0.47% at 5 or more">
+          <div><span>1&ndash;2 campaigns</span><i style="--v:.257">0.12%</i></div>
+          <div><span>3 campaigns</span><i style="--v:.5">0.23%</i></div>
+          <div><span>4 campaigns</span><i style="--v:.75">0.35%</i></div>
+          <div class="hot"><span>5+ campaigns</span><i style="--v:1">0.47%</i></div>
+        </div>
+      </article>
+      <article class="finding">
+        <h3>The best email for opens is not the best for revenue</h3>
+        <p>Personalized subject lines had the highest open rate, at 37.6%. Discount offers were second to last among the five styles on opens but earned $0.169 per email, more than three times what personalized lines did. Re-engagement emails to lapsed subscribers brought in 1.5% of revenue and 9.0% of unsubscribes.</p>
+        <figure>
+          <a class="shot" href="what-works.jpg"><img src="what-works.jpg" width="1456" height="814" loading="lazy" alt="Dashboard page comparing open rate and revenue per email by subject line and campaign type, with an audience table and a weekday by hour heatmap"></a>
+          <figcaption>Opens and revenue side by side, by subject line and campaign type.</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>The trade-off</h2>
+    <div>
+      <h3>A limit of three a week costs little and saves a lot</h3>
+      <p>I modeled what happens if campaigns above a weekly limit move to quieter weeks. A limit of three affects 19 campaigns in two years. A limit of two puts almost a fifth of revenue at stake.</p>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Weekly limit</th><th scope="col">Campaigns to move</th><th scope="col">Revenue at stake</th><th scope="col">Unsubscribes avoided</th></tr></thead>
+        <tbody>
+          <tr><td>4</td><td>7</td><td>$6,489 (1.0%)</td><td>1,618 (5.4%)</td></tr>
+          <tr class="pick"><td>3</td><td>19</td><td>$31,227 (4.9%)</td><td>4,512 (15.1%)</td></tr>
+          <tr><td>2</td><td>59</td><td>$118,202 (18.6%)</td><td>10,738 (36.0%)</td></tr>
+        </tbody>
+      </table></div>
+      <figure>
+        <a class="shot" href="sending-limit.jpg"><img src="sending-limit.jpg" width="1456" height="814" loading="lazy" alt="Dashboard page with a weekly cap selector set to 3, showing campaigns per week and the revenue and unsubscribes affected"></a>
+        <figcaption>In the dashboard, the selector recalculates everything for a limit of 2, 3 or 4.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Advice</h2>
+    <div>
+      <ol class="recs">
+        <li><strong>Limit the calendar to three campaigns a week, and plan for two.</strong> Move the extras to quiet weeks: 31 of the 105 weeks had only one campaign.</li>
+        <li><strong>Match the subject line to the goal.</strong> Use discount offers to sell and personalized lines for the newsletter.</li>
+        <li><strong>Send to warm audiences, Tuesday to Thursday, 9 to 10 AM.</strong> Keep re-engagement emails to a discount offer in a quiet week.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Method</h2>
+    <div>
+      <ul class="plain">
+        <li><strong>Cleaning.</strong> Removed 8 duplicate campaigns, standardized the audience labels, and set aside 6 open counts that were higher than the emails delivered.</li>
+        <li><strong>Analysis.</strong> Ran every cut in SQL, rebuilt it in Excel with live formulas, and checked 609 figures between the two.</li>
+        <li><strong>Dashboard.</strong> Built three Power BI pages on 23 DAX measures, with the cleaning steps in Power Query.</li>
+        <li><strong>Limits.</strong> The savings are estimates: they assume a moved campaign earns the same in a quieter week, and only 12 weeks had four or more campaigns. The data has no margins, so the cost of discounts is not measured.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="files">
+    <h2>Downloads</h2>
+    <ul class="files">
+      <li><a href="files/Brightwell_Email_Dashboard.pbix" download>Power BI dashboard</a><span>.pbix, 116 KB. Needs Power BI Desktop</span></li>
+      <li><a href="files/Brightwell_Email_Summary.pdf">One-page summary</a><span>.pdf, 77 KB</span></li>
+      <li><a href="files/Brightwell_Email_Analysis.xlsx" download>Excel workbook</a><span>.xlsx, 180 KB</span></li>
+      <li><a href="files/brightwell_email_analysis.sql" download>SQL queries</a><span>.sql, 14 KB</span></li>
+    </ul>
+  </section>
+  </main>
+  <footer>&copy; 2026 Xavier Lancelot Veloso</footer>
+</div>
+</body>
+</html>
