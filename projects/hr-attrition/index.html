@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who is most likely to leave? | Xavier Veloso</title>
+<meta name="description" content="Case study: a Power BI dashboard and analysis of attrition across 1,470 employees.">
+<link rel="canonical" href="https://xavierveloso.com/projects/hr-attrition/">
+<meta property="og:title" content="Who is most likely to leave?">
+<meta property="og:description" content="Case study: a Power BI dashboard and analysis of attrition across 1,470 employees.">
+<meta property="og:image" content="https://xavierveloso.com/projects/hr-attrition/salary-tenure.jpg">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Same tokens and components as the home page, plus the case-study pieces below. */
+:root{
+  --bg:#ffffff; --fg:#14213d; --muted:#5a6478; --line:#e3e7ee; --soft:#f5f7fa;
+  --accent:#1d4e89; --accent-ink:#ffffff;
+  --display:'Newsreader',Georgia,serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:960px;margin:0 auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid var(--line)}
+nav .right{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+nav .mark{font-weight:600;letter-spacing:.01em}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--fg)}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font:600 clamp(2.2rem,5vw,3.4rem)/1.12 var(--display);margin:0;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:1.08rem;color:var(--muted);max-width:60ch;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:4px;font-weight:500;text-decoration:none;font-size:15px;border:1px solid var(--accent);line-height:1.3}
+.btn.small{padding:8px 16px;font-size:14px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent);background:transparent}
+.btn:hover{opacity:.9}
+section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px;padding-block:80px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+h2{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.shot{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;max-width:100%;transition:transform .3s ease}
+.shot:hover img{transform:scale(1.015)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tag{font:400 12px var(--mono);background:var(--soft);border:1px solid var(--line);padding:3px 9px;border-radius:3px}
+.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}
+footer{padding-block:28px 40px;color:var(--muted);font-size:13px}
+nav .mark{color:var(--fg)}
+.intro{padding-block:72px 40px;display:grid;gap:22px;justify-items:start}
+.intro h1{max-width:18ch}
+.shot img{height:auto;aspect-ratio:auto}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.lead-shot{padding-bottom:72px;border-bottom:1px solid var(--line)}
+section p{margin:0 0 16px;max-width:64ch}
+section h3{font:600 1.45rem/1.25 var(--display);margin:0 0 10px;text-wrap:balance}
+section figure{margin-top:28px}
+.finding+.finding{margin-top:52px;padding-top:52px;border-top:1px solid var(--line)}
+.bars{display:grid;gap:10px;margin-top:22px;max-width:560px}
+.bars div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;font-size:14px}
+.bars i{display:flex;align-items:center;gap:10px;font:500 14px var(--mono)}
+.bars i::before{content:"";height:20px;width:calc(var(--v)*(100% - 64px));background:#b9c2d0;border-radius:0 2px 2px 0}
+.bars .hot i::before{background:var(--accent)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th{font-weight:600;text-align:right;padding:8px 0 8px 18px;border-bottom:1px solid var(--fg);vertical-align:bottom}
+td{text-align:right;padding:10px 0 10px 18px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr.pick td{font-weight:600;color:var(--accent)}
+ol.recs{margin:0;padding-left:1.2em;display:grid;gap:14px;max-width:64ch}
+ol.recs li::marker{color:var(--muted)}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:10px;max-width:64ch}
+ul.plain li::marker{color:var(--muted)}
+.files{list-style:none;margin:0;padding:0}
+.files li{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding-block:13px;border-bottom:1px solid var(--line)}
+.files li:first-child{padding-top:0}
+.files span{color:var(--muted);font-size:14px}
+@media (max-width:720px){
+  section{grid-template-columns:minmax(0,1fr);padding-block:52px}
+  .intro{padding-block:44px 32px}
+  .lead-shot{padding-bottom:48px}
+  nav ul{display:none}
+  table{font-size:14px}
+  th,td{padding-left:10px}
+  .bars div{grid-template-columns:104px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="mark" href="/">Xavier Lancelot Veloso</a>
+    <div class="right">
+      <ul>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#certifications">Certifications</a></li>
+      </ul>
+      <a class="btn primary small" href="/#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+  <header class="intro">
+    <h1>Who is most likely to leave?</h1>
+    <p class="lede">237 of 1,470 employees left, a rate of 16%. I built a Power BI dashboard to see where those departures were concentrated.</p>
+    <div class="tags"><span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">DAX</span><span class="tag">Excel</span><span class="tag">Sample data</span></div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/XLAVel/HR-Analytics-Dashboard">View on GitHub</a>
+      <a class="btn ghost" href="/#projects">More projects</a>
+    </div>
+  </header>
+<figure class="lead-shot"><a class="shot" href="salary-tenure.jpg"><img src="salary-tenure.jpg" width="1143" height="382" alt="Two dashboard charts: leavers by salary band, led by up to 5k with 163, and leavers by years at the company, peaking in year one with 59"></a><figcaption>Two panels from the Power BI dashboard: leavers by salary band and by years at the company.</figcaption></figure>
+  <section>
+    <h2>The brief</h2>
+    <div><p>Replacing people is expensive, so HR needs to know which groups are leaving fastest. The dashboard tracks headcount, attrition, age, salary and tenure, and filters by department.</p><p style="color:var(--muted);margin-bottom:0">This is a sample HR dataset, not a real company&rsquo;s records.</p></div>
+  </section>
+
+  <section>
+    <h2>Findings</h2>
+    <div><article class="finding"><h3>Attrition is nearly three times higher with overtime</h3><p>Employees who worked overtime left at a rate of 30.5%, against 10.4% for everyone else. Among those also earning up to 5,000 a month, 43% left.</p><div class="bars" role="img" aria-label="Attrition rate: 42.9% on overtime earning up to 5k, 30.5% for all overtime, 10.4% with no overtime"><div class=hot><span>Overtime, up to 5k</span><i style="--v:1.000">42.9%</i></div><div><span>All overtime</span><i style="--v:0.711">30.5%</i></div><div><span>No overtime</span><i style="--v:0.242">10.4%</i></div></div></article><article class="finding"><h3>The first two years are the riskiest</h3><p>30% of employees with two years or less at the company had left. After that the rate fell to 12%, and past ten years it was 8%.</p></article><article class="finding"><h3>The biggest group is not the one most at risk</h3><p>Employees aged 26 to 35 had the most leavers, with 116. But they are also the largest group. Measured as a rate, 18 to 25 year-olds were far more likely to go: 36% left, against 19%.</p><figure><a class="shot" href="age-education.jpg"><img src="age-education.jpg" width="1320" height="382" alt="Two dashboard charts: leavers by education field and leavers by age group, led by ages 26 to 35 with 116"></a><figcaption>The dashboard counts leavers, so larger groups stand out. The rates on this page adjust for group size.</figcaption></figure></article><article class="finding"><h3>Sales representatives leave most often</h3><p>Four in ten sales representatives left, the highest rate of any role. Laboratory technicians had the most leavers in total, with 62.</p><div class="bars" role="img" aria-label="Attrition rate by role: sales representative 39.8%, laboratory technician 23.9%, human resources 23.1%, sales executive 17.5%, research scientist 16.1%"><div class=hot><span>Sales rep</span><i style="--v:1.000">39.8%</i></div><div><span>Lab technician</span><i style="--v:0.601">23.9%</i></div><div><span>Human resources</span><i style="--v:0.580">23.1%</i></div><div><span>Sales executive</span><i style="--v:0.440">17.5%</i></div><div><span>Research scientist</span><i style="--v:0.405">16.1%</i></div></div></article></div>
+  </section>
+
+  <section>
+    <h2>Advice</h2>
+    <div><ol class="recs"><li><strong>Review overtime first,</strong> starting with lower-paid staff, where it goes with the highest attrition.</li><li><strong>Focus on the first two years.</strong> Check in with new hires early and often.</li><li><strong>Look closely at sales representatives.</strong> Exit interviews would show whether pay, hours or the role itself is the cause.</li></ol></div>
+  </section>
+
+  <section>
+    <h2>Method</h2>
+    <div><ul class="plain"><li><strong>Preparation.</strong> Cleaned the data in Power Query and grouped age and salary into bands.</li><li><strong>Dashboard.</strong> Built the headline measures in DAX, with a department filter.</li><li><strong>Checks.</strong> Recalculated every rate on this page from the source data after removing 10 repeated employee records. One was a leaver, so the dashboard shows 238 where this page says 237.</li><li><strong>Limits.</strong> These are patterns, not proof of cause. Overtime, pay and age overlap, and some groups are small: only 83 sales representatives.</li></ul></div>
+  </section>
+  </main>
+  <footer>&copy; 2026 Xavier Lancelot Veloso</footer>
+</div>
+</body>
+</html>
