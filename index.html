@@ -162,6 +162,18 @@ footer .copy{margin:56px 0 0;font-size:14px;color:#cbd3e1}
 .about{max-width:66ch;font-size:1.125rem;line-height:1.65}
 .about p{margin:0;max-width:none;color:var(--fg)}
 .about p+p{margin-top:16px}
+/* Projects: two columns on wide screens; an odd last project fills the row */
+@media (min-width:861px){
+  #projects>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+  #projects .proj{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0}
+  #projects .proj .shot{align-self:stretch;margin-bottom:8px}
+  #projects .proj .shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
+  #projects .proj h3{align-self:flex-start}
+  #projects .proj>a:last-child{margin-top:auto;align-self:flex-start}
+  #projects .proj:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px;grid-template-rows:auto auto auto 1fr;padding-top:40px;border-top:1px solid var(--line)}
+  #projects .proj:last-child:nth-child(odd) .shot{margin:0;align-self:start}
+  #projects .proj:last-child:nth-child(odd)>a:last-child{margin-top:0;align-self:start;justify-self:start}
+}
 </style>
 
 <div class="wrap">
