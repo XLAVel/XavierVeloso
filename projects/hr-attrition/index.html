@@ -15,8 +15,8 @@
 <style>
 /* Same tokens and components as the home page, plus the case-study pieces below. */
 :root{
-  --bg:#ffffff; --fg:#14213d; --muted:#5a6478; --line:#e3e7ee; --soft:#f5f7fa;
-  --accent:#1d4e89; --accent-ink:#ffffff;
+  --bg:#ffffff; --fg:#14213d; --muted:#5a6478; --line:#eae1dc; --soft:#fbf6f3;
+  --accent:#96391a; --tint:#f9efea; --accent-ink:#ffffff;
   --display:'Newsreader',Georgia,serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
   color-scheme:light;
 }
@@ -92,6 +92,39 @@ ul.plain li::marker{color:var(--muted)}
   .bars div{grid-template-columns:104px minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+
+/* Rust theme: tinted header band and dark contact footer, shared by every page */
+.wrap{max-width:1120px}
+body::before{background:var(--tint)}
+nav,.hero,.intro{background:var(--tint);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax)}
+nav{border-bottom:0;padding-block:18px}
+nav .mark{font-size:18px}
+nav ul{font-size:17px;gap:26px}
+nav ul a{color:var(--fg)}
+nav ul a:hover{color:var(--accent)}
+nav .btn.primary{color:var(--accent-ink)}
+.btn{border-radius:6px}
+.btn.small{padding:11px 20px;font-size:16px}
+.hero .btn,.intro .btn{padding:14px 25px;font-size:17px}
+.hero .btn.ghost,.intro .btn.ghost{background:#fff;border-color:#fff}
+.btn:hover{opacity:1}
+.btn.primary:hover{background:#7a2d13}
+.btn.ghost:hover{color:#642410}
+footer.contact{background:var(--fg);box-shadow:0 0 0 100vmax var(--fg);clip-path:inset(0 -100vmax);color:#fff;font-size:17px;padding-block:72px 32px;scroll-margin-top:60px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
+footer h2{font:600 clamp(2.3rem,4.6vw,3.5rem)/1.05 var(--display);letter-spacing:-.02em;text-transform:none;color:#fff;margin:0}
+footer .foot p{margin:14px 0 0;color:#cbd3e1;max-width:none}
+footer .links{margin-top:14px;gap:24px}
+footer a{color:#fff}
+footer a:focus-visible{outline-color:#f5ba9c}
+footer .mail{background:#f5ba9c;color:var(--fg);font-weight:600;font-size:18px;text-decoration:none;padding:16px 26px;border-radius:6px}
+footer .mail:hover{background:#fbd3bf}
+footer .copy{margin:56px 0 0;font-size:14px;color:#cbd3e1}
+.intro{padding-block:52px 60px}
+.intro .lede{color:#3d4a63}
+.lead-shot{padding-top:60px}
+main>section:last-of-type{border-bottom:0}
+@media (max-width:720px){.intro{padding-block:36px 44px}.lead-shot{padding-top:40px}footer.contact{padding-block:56px 28px}}
 </style>
 </head>
 <body>
@@ -140,7 +173,20 @@ ul.plain li::marker{color:var(--muted)}
     <div><ul class="plain"><li><strong>Preparation.</strong> Cleaned the data in Power Query and grouped age and salary into bands.</li><li><strong>Dashboard.</strong> Built the headline measures in DAX, with a department filter.</li><li><strong>Checks.</strong> Removed 10 repeated employee records and compared the dashboard with totals calculated separately from the source file.</li><li><strong>Limits.</strong> These are patterns, not proof of cause. Overtime, pay and age overlap, and some groups are small: only 83 sales representatives.</li></ul></div>
   </section>
   </main>
-  <footer>&copy; 2026 Xavier Lancelot Veloso</footer>
+  <footer id="contact" class="contact">
+    <div class="foot">
+      <div>
+        <h2>Let&rsquo;s talk about your data</h2>
+        <p>Open to data analyst, AI analyst, BI, and research roles.</p>
+        <div class="links">
+          <a href="https://linkedin.com/in/xavierveloso">LinkedIn</a>
+          <a href="https://github.com/XLAVel">GitHub</a>
+        </div>
+      </div>
+      <a class="mail" href="mailto:xavierveloso.pro@gmail.com">xavierveloso.pro@gmail.com</a>
+    </div>
+    <p class="copy">&copy; 2026 Xavier Lancelot Veloso</p>
+  </footer>
 </div>
 </body>
 </html>
