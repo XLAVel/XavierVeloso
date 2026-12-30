@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commercial Real Estate Risk Analysis | Xavier Veloso</title>
+<meta name="description" content="Case study: rent roll, NOI and cap rates for 12 office and retail buildings, analyzed in Excel to decide which to keep, protect or sell.">
+<link rel="canonical" href="https://xavierveloso.com/projects/commercial-real-estate-risk/">
+<meta property="og:title" content="Commercial Real Estate Risk Analysis">
+<meta property="og:description" content="12 office and retail buildings analyzed in Excel: which to keep, protect or sell.">
+<meta property="og:image" content="https://xavierveloso.com/projects/commercial-real-estate-risk/overview.jpg">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Same tokens and components as the home page, plus the case-study pieces below. */
+:root{
+  --bg:#ffffff; --fg:#14213d; --muted:#5a6478; --line:#eae1dc; --soft:#fbf6f3;
+  --accent:#96391a; --tint:#f9efea; --accent-ink:#ffffff;
+  --display:'Newsreader',Georgia,serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:960px;margin:0 auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid var(--line)}
+nav .right{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+nav .mark{font-weight:600;letter-spacing:.01em}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--fg)}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font:600 clamp(2.2rem,5vw,3.4rem)/1.12 var(--display);margin:0;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:1.08rem;color:var(--muted);max-width:60ch;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:4px;font-weight:500;text-decoration:none;font-size:15px;border:1px solid var(--accent);line-height:1.3}
+.btn.small{padding:8px 16px;font-size:14px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent);background:transparent}
+.btn:hover{opacity:.9}
+section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px;padding-block:80px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+h2{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.shot{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;max-width:100%;transition:transform .3s ease}
+.shot:hover img{transform:scale(1.015)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tag{font:400 12px var(--mono);background:var(--soft);border:1px solid var(--line);padding:3px 9px;border-radius:3px}
+.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}
+footer{padding-block:28px 40px;color:var(--muted);font-size:13px}
+nav .mark{color:var(--fg)}
+.intro{padding-block:72px 40px;display:grid;gap:22px;justify-items:start}
+.intro h1{max-width:18ch}
+.sub{font:500 clamp(1.25rem,2.4vw,1.6rem)/1.3 var(--display);margin:0;text-wrap:balance}
+.shot img{height:auto;aspect-ratio:auto}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.lead-shot{padding-bottom:72px;border-bottom:1px solid var(--line)}
+section p{margin:0 0 16px;max-width:64ch}
+section h3{font:600 1.45rem/1.25 var(--display);margin:0 0 10px;text-wrap:balance}
+section figure{margin-top:28px}
+.finding+.finding{margin-top:52px;padding-top:52px;border-top:1px solid var(--line)}
+.bars{display:grid;gap:10px;margin-top:22px;max-width:560px}
+.bars div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center;font-size:14px}
+.bars i{display:flex;align-items:center;gap:10px;font:500 14px var(--mono)}
+.bars i::before{content:"";height:20px;width:calc(var(--v)*(100% - 64px));background:#b9c2d0;border-radius:0 2px 2px 0}
+.bars i::before{background:#c3c9d4}.bars .hot i::before{background:#d2382c}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th{font-weight:600;text-align:right;padding:8px 0 8px 18px;border-bottom:1px solid var(--fg);vertical-align:bottom}
+td{text-align:right;padding:10px 0 10px 18px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr.pick td{font-weight:600;color:var(--accent)}
+ol.recs{margin:0;padding-left:1.2em;display:grid;gap:14px;max-width:64ch}
+ol.recs li::marker{color:var(--muted)}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:10px;max-width:64ch}
+ul.plain li::marker{color:var(--muted)}
+.files{list-style:none;margin:0;padding:0}
+.files li{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding-block:13px;border-bottom:1px solid var(--line)}
+.files li:first-child{padding-top:0}
+.files span{color:var(--muted);font-size:14px}
+@media (max-width:720px){
+  section{grid-template-columns:minmax(0,1fr);padding-block:52px}
+  .intro{padding-block:44px 32px}
+  .lead-shot{padding-bottom:48px}
+  nav ul{display:none}
+  table{font-size:14px}
+  th,td{padding-left:10px}
+  .bars div{grid-template-columns:150px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+
+/* Rust theme: tinted header band and dark contact footer, shared by every page */
+.wrap{max-width:1120px}
+body::before{background:var(--tint)}
+nav,.hero,.intro{background:var(--tint);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax)}
+nav{border-bottom:0;padding-block:18px}
+nav .mark{font-size:18px}
+nav ul{font-size:17px;gap:26px}
+nav ul a{color:var(--fg)}
+nav ul a:hover{color:var(--accent)}
+nav .btn.primary{color:var(--accent-ink)}
+.btn{border-radius:6px}
+.btn.small{padding:11px 20px;font-size:16px}
+.hero .btn,.intro .btn{padding:14px 25px;font-size:17px}
+.hero .btn.ghost,.intro .btn.ghost{background:#fff;border-color:#fff}
+.btn:hover{opacity:1}
+.btn.primary:hover{background:#7a2d13}
+.btn.ghost:hover{color:#642410}
+footer.contact{background:var(--fg);box-shadow:0 0 0 100vmax var(--fg);clip-path:inset(0 -100vmax);color:#fff;font-size:17px;padding-block:72px 32px;scroll-margin-top:60px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
+footer h2{font:600 clamp(2.3rem,4.6vw,3.5rem)/1.05 var(--display);letter-spacing:-.02em;text-transform:none;color:#fff;margin:0}
+footer .foot p{margin:14px 0 0;color:#cbd3e1;max-width:none}
+footer .links{margin-top:14px;gap:24px}
+footer a{color:#fff}
+footer a:focus-visible{outline-color:#f5ba9c}
+footer .mail{background:#f5ba9c;color:var(--fg);font-weight:600;font-size:18px;text-decoration:none;padding:16px 26px;border-radius:6px}
+footer .mail:hover{background:#fbd3bf}
+footer .copy{margin:56px 0 0;font-size:14px;color:#cbd3e1}
+.intro{padding-block:52px 60px}
+.intro .lede{color:#3d4a63}
+.lead-shot{padding-top:60px}
+main>section:last-of-type{border-bottom:0}
+@media (max-width:720px){.intro{padding-block:36px 44px}.lead-shot{padding-top:40px}footer.contact{padding-block:56px 28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="mark" href="/">Xavier Lancelot Veloso</a>
+    <div class="right">
+      <ul>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#certifications">Certifications</a></li>
+      </ul>
+      <a class="btn primary small" href="/#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+  <header class="intro">
+    <h1>Commercial Real Estate Risk Analysis</h1>
+    <p class="sub">Which buildings are worth keeping?</p>
+    <p class="lede">Twelve office and retail buildings, 170 leases and $18.4M of net operating income. I tested which buildings earn their keep, and which are about to be hurt by leases ending.</p>
+    <div class="tags"><span class="tag">Excel</span><span class="tag">NOI and cap rate</span><span class="tag">Rent roll</span><span class="tag">Stress test</span><span class="tag">Sample data</span></div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/XLAVel/commercial-real-estate-risk-analysis">View on GitHub</a>
+      <a class="btn ghost" href="/#projects">More projects</a>
+    </div>
+  </header>
+
+  <figure class="lead-shot">
+    <a class="shot" href="overview.jpg"><img src="overview.jpg" width="2184" height="1440" alt="Dashboard: $256.9M appraised value, $18.4M NOI, 7.2% cap rate and 31% of rent ending by 2028, with charts of cash yield on equity, rent ending by building and by year, and debt coverage after leases roll"></a>
+    <figcaption>The main results at a glance. Select any image to see it full size.</figcaption>
+  </figure>
+
+  <section>
+    <h2>The brief</h2>
+    <div>
+      <p>An owner holds six office and six retail buildings worth $256.9M. The question is which to keep, which to sell, and where leases ending in the next two years could put loan payments at risk.</p>
+      <p style="color:var(--muted);margin-bottom:0">Every building, tenant and figure is generated. This shows the method, not a real portfolio or the real market.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Findings</h2>
+    <div>
+      <article class="finding">
+        <h3>A 10.2% yield rests on one tenant</h3>
+        <p>Beacon Street Tower has the second-best cash yield on equity. But one law firm pays 40% of its rent, and that lease ends in October 2027. Operating costs stay when a tenant goes, so losing it would wipe out nearly all the building&rsquo;s income.</p>
+        <div class="bars" role="img" aria-label="Beacon Street Tower: NOI today $1,533K, debt payments $822K, NOI without its largest tenant $49K">
+          <div><span>NOI today</span><i style="--v:1">$1,533K</i></div>
+          <div><span>Debt payments</span><i style="--v:.536">$822K</i></div>
+          <div class="hot"><span>NOI without the tenant</span><i style="--v:.032">$49K</i></div>
+        </div>
+      </article>
+      <article class="finding">
+        <h3>The fullest building earns the least</h3>
+        <p>Larkspur Village is 100% leased, yet it yields 5.5% on equity, the lowest of the twelve. It is priced at a 6.2% cap rate and its rents sit 13% below market. Dover Business Park is only 71% leased and yields the most, because its price already reflects the empty space.</p>
+        <div class="scroll"><table>
+          <thead><tr><th scope="col">Building</th><th scope="col">Leased</th><th scope="col">Cap rate</th><th scope="col">Cash yield on equity</th><th scope="col">Rent ending by 2028</th></tr></thead>
+          <tbody>
+            <tr><td>Dover Business Park</td><td>71%</td><td>8.5%</td><td>10.6%</td><td>11%</td></tr>
+            <tr><td>Beacon Street Tower</td><td>88%</td><td>8.4%</td><td>10.2%</td><td>66%</td></tr>
+            <tr><td>All 12 buildings</td><td>91%</td><td>7.2%</td><td>7.3%</td><td>31%</td></tr>
+            <tr class="pick"><td>Larkspur Village</td><td>100%</td><td>6.2%</td><td>5.5%</td><td>33%</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+      <article class="finding">
+        <h3>31% of the rent is up for renewal by 2028</h3>
+        <p>That is $8.2M a year across 45 leases. If 65% of it renews at market rent and the rest sits empty, NOI falls 15%. The portfolio still covers its debt 1.58 times, down from 1.86.</p>
+        <p>Beacon Street Tower is the one building that drops below 1.25 times, a common lender minimum. It lands at 1.07.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lease timing</h2>
+    <div>
+      <h3>One building carries over half of the 2027 risk</h3>
+      <p>Portfolio totals look evenly spread, with 14% to 16% of rent ending in each of the next four years. By building it is lumpier: Beacon Street Tower holds $2.1M of the $3.9M ending in 2027.</p>
+      <figure>
+        <a class="shot" href="lease-expirations.jpg"><img src="lease-expirations.jpg" width="2000" height="1213" loading="lazy" alt="Lease Expirations sheet from the Excel workbook: base rent ending each year from 2027 to 2034 for each building, with the largest amounts shaded"></a>
+        <figcaption>The Lease Expirations sheet in the Excel workbook. Darker cells mean more rent ending.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Advice</h2>
+    <div>
+      <ol class="recs">
+        <li><strong>Protect Beacon Street Tower.</strong> Open renewal talks with the law firm now, well before October 2027, and set money aside. Filling the space that ends by 2028 could cost about $2.5M at the allowances I used.</li>
+        <li><strong>Price a sale of Larkspur Village.</strong> At its appraised value, a sale frees about $10.9M after the loan and selling costs. The case for waiting is that its yield would reach 7.1% if rents caught up with the market.</li>
+        <li><strong>Fill Dover Business Park.</strong> Leasing its empty space at market rent would add about $618,000 a year, before the cost of winning tenants.</li>
+        <li><strong>Start the Alder Point loan early.</strong> Its $16M loan matures in 2027, while 34% of its rent ends by 2028. A new lender will look at both.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Method</h2>
+    <div>
+      <ul class="plain">
+        <li><strong>Measures.</strong> NOI is rent plus expense recoveries, minus operating costs. Cap rate is NOI divided by appraised value. Debt coverage is NOI divided by yearly loan payments.</li>
+        <li><strong>Rule.</strong> Sell if cash yield on equity is under 6%. Protect if debt coverage falls below 1.25 in the stress test. Otherwise keep.</li>
+        <li><strong>Workbook.</strong> Built in Excel on about 2,000 live formulas. Changing the renewal rate, minimum yield or leasing costs updates every sheet.</li>
+        <li><strong>Verification.</strong> Compared 437 workbook figures with a separate calculation. All of them matched.</li>
+        <li><strong>Limits.</strong> The 65% renewal rate is my assumption. At 75%, Beacon Street Tower passes. At 55%, Keystone Corporate Center fails too. NOI leaves out income tax and major repairs.</li>
+      </ul>
+      <figure>
+        <a class="shot" href="workbook-summary.jpg"><img src="workbook-summary.jpg" width="2000" height="1478" loading="lazy" alt="Summary sheet from the Excel workbook with seven headline figures, a keep, protect or sell call on each building and four actions"></a>
+        <figcaption>The workbook&rsquo;s one-page summary for the owner.</figcaption>
+      </figure>
+    </div>
+  </section>
+  </main>
+  <footer id="contact" class="contact">
+    <div class="foot">
+      <div>
+        <h2>Let&rsquo;s talk about your data</h2>
+        <p>Open to data analyst, AI analyst, BI, and research roles.</p>
+        <div class="links">
+          <a href="https://linkedin.com/in/xavierveloso">LinkedIn</a>
+          <a href="https://github.com/XLAVel">GitHub</a>
+        </div>
+      </div>
+      <a class="mail" href="mailto:xavierveloso.pro@gmail.com">xavierveloso.pro@gmail.com</a>
+    </div>
+    <p class="copy">&copy; 2026 Xavier Lancelot Veloso</p>
+  </footer>
+</div>
+</body>
+</html>
